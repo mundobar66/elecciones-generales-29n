@@ -12,26 +12,23 @@ Dirección pública: https://mundobar66.github.io/elecciones-generales-29n/
 
 **Importante:** lo que se publica es la rama `gh-pages`. Haz los cambios en `index.html` dentro de esa rama: en GitHub, elige `gh-pages` en el selector de ramas, abre `index.html` y pulsa el lápiz. Cada cambio se publica en uno o dos minutos. La rama `main` guarda una copia.
 
-## Cambiar los enlaces de los tres botones
+## Cambiar los enlaces de los botones
 
-Edita `index.html` en **dos sitios** y usa la misma dirección en ambos.
+Hay dos bloques de botones: **Congreso** (verdes) y **Senado** (amarillos). Cada uno tiene Total España, Comunidad de Madrid y Guadarrama.
+
+Para cambiar un enlace, edita `index.html` en la rama `gh-pages`, en **dos sitios**, y usa la misma dirección en ambos.
 
 **1. Configuración JavaScript**, al principio del bloque `<script>`, al final del archivo:
 
 ```js
 const RESULTADOS_URLS = {
-  espana: "https://resultados.29neleccionesgenerales.es/",
-  madrid: "https://resultados.29neleccionesgenerales.es/",
-  guadarrama: "https://resultados.29neleccionesgenerales.es/"
+  congreso: { espana: "…", madrid: "…", guadarrama: "…" },
+  senado:   { espana: "…", madrid: "", guadarrama: "" }
 };
 ```
 
-**2. Enlaces de respaldo HTML**, que se usan si JavaScript no se ejecuta. Son los tres `<a class="acceso" data-territorio="...">` dentro de `<nav class="accesos">`. Cambia su `href`:
+Un botón con la dirección vacía (`""`) no se muestra.
 
-- `data-territorio="espana"` → Total España
-- `data-territorio="madrid"` → Comunidad de Madrid
-- `data-territorio="guadarrama"` → Guadarrama
+**2. Enlaces de respaldo HTML**, que se usan si JavaScript no se ejecuta. Son los `<a class="acceso" data-camara="…" data-territorio="…">` dentro de la sección de resultados. Cambia su `href`. Si un botón tenía el atributo `hidden`, quítalo.
 
-La aclaración «Por ahora, los tres botones abren el portal oficial…» desaparece sola en cuanto las tres direcciones de `RESULTADOS_URLS` sean distintas. Si se desactiva JavaScript, la aclaración sigue visible. En ese caso, puedes borrar el párrafo `<p class="aclaracion">` cuando cambies los enlaces de respaldo.
-
-Usa solo direcciones copiadas del portal oficial. No inventes rutas ni parámetros.
+Usa solo direcciones copiadas del portal oficial y de la vista de resultados (`/escrutinio/…`), no de la de constitución de mesas (`/mesas/…`).
