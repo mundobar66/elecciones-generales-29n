@@ -6,15 +6,11 @@ La página no carga ni muestra datos del Ministerio. Solo enlaza a su portal ofi
 
 ## Publicación (GitHub Pages)
 
-La página está en `index.html`, en la raíz de la rama `main`. GitHub Pages la sirve desde ahí.
+La página está en `index.html`. GitHub Pages la publica desde la rama **`gh-pages`**, carpeta raíz. Puedes verlo en **Settings → Pages**.
 
-1. Ve a **Settings → Pages**.
-2. En **Source**, elige «Deploy from a branch».
-3. Elige la rama `main` y la carpeta `/ (root)`.
+Dirección pública: https://mundobar66.github.io/elecciones-generales-29n/
 
-Dirección pública: `https://mundobar66.github.io/elecciones-generales-29n/`
-
-Cada cambio que subas a `main` se publica en uno o dos minutos.
+**Importante:** lo que se publica es la rama `gh-pages`. Haz los cambios en `index.html` dentro de esa rama: en GitHub, elige `gh-pages` en el selector de ramas, abre `index.html` y pulsa el lápiz. Cada cambio se publica en uno o dos minutos. La rama `main` guarda una copia.
 
 ## Cambiar los enlaces de los tres botones
 
