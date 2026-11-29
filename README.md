@@ -23,7 +23,7 @@ Para cambiar un enlace, edita `index.html` en la rama `gh-pages`, en **dos sitio
 ```js
 const RESULTADOS_URLS = {
   congreso: { espana: "…", madrid: "…", guadarrama: "…" },
-  senado:   { espana: "…", madrid: "", guadarrama: "" }
+  senado:   { espana: "…", madrid: "…", guadarrama: "…" }
 };
 ```
 
