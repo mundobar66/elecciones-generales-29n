@@ -69,11 +69,10 @@ footer{text-align:center;padding:4px 16px 28px;font:13px Arial,sans-serif;color:
     <h2 id="t-accesos">Consulta los resultados oficiales</h2>
     <nav class="accesos" aria-label="Resultados oficiales por territorio">
       <!-- Enlaces de respaldo (funcionan sin JavaScript). Si cambias RESULTADOS_URLS, cambia también estos href. -->
-      <a class="acceso" data-territorio="espana" href="https://resultados.29neleccionesgenerales.es/escrutinio/congreso" target="_blank" rel="noopener">Total España <span class="flecha" aria-hidden="true">↗</span><span class="solo-lectores"> (se abre en una pestaña nueva)</span></a>
+      <a class="acceso" data-territorio="espana" href="https://resultados.29neleccionesgenerales.es/escrutinio/congreso/10" target="_blank" rel="noopener">Total España <span class="flecha" aria-hidden="true">↗</span><span class="solo-lectores"> (se abre en una pestaña nueva)</span></a>
       <a class="acceso" data-territorio="madrid" href="https://resultados.29neleccionesgenerales.es/escrutinio/congreso/52/90" target="_blank" rel="noopener">Comunidad de Madrid <span class="flecha" aria-hidden="true">↗</span><span class="solo-lectores"> (se abre en una pestaña nueva)</span></a>
-      <a class="acceso" data-territorio="guadarrama" href="https://resultados.29neleccionesgenerales.es/" target="_blank" rel="noopener">Guadarrama <span class="flecha" aria-hidden="true">↗</span><span class="solo-lectores"> (se abre en una pestaña nueva)</span></a>
+      <a class="acceso" data-territorio="guadarrama" href="https://resultados.29neleccionesgenerales.es/escrutinio/congreso/3293" target="_blank" rel="noopener">Guadarrama <span class="flecha" aria-hidden="true">↗</span><span class="solo-lectores"> (se abre en una pestaña nueva)</span></a>
     </nav>
-    <p class="aclaracion" id="aclaracion">Por ahora, los tres botones abren el portal oficial. Allí puedes seleccionar el territorio.</p>
   </section>
 
   <section aria-labelledby="t-referencia">
@@ -101,9 +100,9 @@ footer{text-align:center;padding:4px 16px 28px;font:13px Arial,sans-serif;color:
    Cambia aquí cada dirección por el enlace directo a su vista.
    ============================================================ */
 const RESULTADOS_URLS = {
-  espana: "https://resultados.29neleccionesgenerales.es/escrutinio/congreso",
+  espana: "https://resultados.29neleccionesgenerales.es/escrutinio/congreso/10",
   madrid: "https://resultados.29neleccionesgenerales.es/escrutinio/congreso/52/90",
-  guadarrama: "https://resultados.29neleccionesgenerales.es/"
+  guadarrama: "https://resultados.29neleccionesgenerales.es/escrutinio/congreso/3293"
 };
 
 (function () {
@@ -114,7 +113,8 @@ const RESULTADOS_URLS = {
   });
   var urls = [RESULTADOS_URLS.espana, RESULTADOS_URLS.madrid, RESULTADOS_URLS.guadarrama];
   var todasIguales = urls.every(function (u) { return u === urls[0]; });
-  document.getElementById("aclaracion").hidden = !todasIguales;
+  var aclaracion = document.getElementById("aclaracion");
+  if (aclaracion) aclaracion.hidden = !todasIguales;
 })();
 </script>
 </body>
